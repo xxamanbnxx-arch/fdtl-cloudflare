@@ -33,7 +33,7 @@ export default {
     const cache = caches.default, key = new Request(url.origin + path, { method: 'GET' });
     const hit = await cache.match(key);
     if (hit) return hit;
-    const res = await handler();
+    const res = await handler(env);
     if (res.status === 200) ctx.waitUntil(cache.put(key, res.clone()));
     return res;
   },
