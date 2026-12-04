@@ -546,7 +546,7 @@ summary{min-height:48px;align-items:center}
 </section></div>
 <!-- LEGAL -->
 <div class="view" id="v-legal"><section>
-  <div class="sechead"><div class="eyebrow">Legal</div><h2>Privacy, Terms and Disclaimer</h2><p>Template text for this demo. Have a lawyer review it before launch.</p></div>
+  <div class="sechead"><div class="eyebrow">Legal</div><h2>Privacy, Terms and Disclaimer</h2><p>The full text is on its own page: <a href="/legal.html">Disclaimer, Terms of use and Privacy policy</a>.</p></div>
   <div class="card" style="display:grid;gap:12px;max-width:760px">
     <h3>Privacy</h3><p class="muted">This demo stores your theme, selected market, agent switches, price alerts and course progress in your browser only. The access form sends your email and chosen plan to the FDTL.AI team so we can reply. A live version must say what data it collects, why, who processes it, and how to request deletion.</p>
     <h3>Terms</h3><p class="muted">Use of the service is subject to the plan you purchase. You may cancel at any time and keep access until the end of the paid period.</p>
@@ -561,9 +561,9 @@ summary{min-height:48px;align-items:center}
     <div><h3>Platform</h3><a href="#home">News Flow</a><a href="#agents">News Agents</a><a href="#indicators">Macro Indicators</a><a href="#replay">News Replay</a><a href="#alerts">Price Alerts</a><a href="#connector">AI Connector</a><a href="#ask">Ask FDTL</a></div>
     <div><h3>Free tools</h3><a href="#calendar">Economic Calendar</a><a href="#tracker">Leaders Tracker</a><a href="#cot">COT Report</a><a href="#currency">Currency Strength</a><a href="#academy">Academy</a></div>
     <div><h3>Company</h3><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#home" data-open>Contact</a></div>
-    <div><h3>Legal</h3><a href="#legal">Privacy</a><a href="#legal">Terms</a><a href="#legal">Disclaimer</a></div>
+    <div><h3>Legal</h3><a href="/legal.html#privacy">Privacy</a><a href="/legal.html#terms">Terms</a><a href="/legal.html#disclaimer">Disclaimer</a></div>
   </div>
-  <p class="muted" style="margin-top:28px;font-size:.8rem;max-width:760px">FDTL.AI is a market research and education tool. Nothing here is financial advice. The COT Report uses real CFTC data. All other data on this page is sample or simulated. Leveraged trading carries a high risk of loss.</p>
+  <p class="muted" style="margin-top:28px;font-size:.8rem;max-width:760px">FDTL.AI is a market research and education tool. Nothing here is financial advice. Prices, headlines, calendar, currency strength and COT come from real third-party sources and can be delayed or wrong. Some parts, such as the replay chart, use sample content and are labelled as such. Leveraged trading carries a high risk of loss.</p>
 </div></footer>
 
 <dialog id="dlg">
@@ -571,7 +571,7 @@ summary{min-height:48px;align-items:center}
     <h3>Get access to FDTL.AI</h3>
     <label>Email<input type="email" id="aemail" required placeholder="you@example.com"></label>
     <label>Plan<select id="aplan"><option>Essential</option><option selected>Pro</option><option>Ultra</option><option>Lifetime</option></select></label>
-    <label style="display:flex;gap:10px;align-items:flex-start;font-weight:400"><input type="checkbox" required style="width:24px;height:24px;flex:none;margin:0">I agree to the Terms and Privacy Policy.</label>
+    <label style="display:flex;gap:10px;align-items:flex-start;font-weight:400"><input type="checkbox" required style="width:24px;height:24px;flex:none;margin:0">I agree to the <a href="/legal.html#terms" target="_blank" rel="noopener">Terms</a> and <a href="/legal.html#privacy" target="_blank" rel="noopener">Privacy Policy</a>.</label>
     <p class="muted" style="font-size:.85rem">We use your email only to reply about access.</p>
     <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" type="button" id="dclose">Cancel</button><button class="btn primary" type="submit">Request access</button></div>
   </form>
