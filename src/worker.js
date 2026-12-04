@@ -2,7 +2,9 @@
 import { reply, fail } from './api/_lib.mjs';
 import { refreshCot } from './api/_cot.mjs';
 import calendar from './api/calendar.mjs';
+import chart from './api/chart.mjs';
 import fx from './api/fx.mjs';
+import flowBrief from './api/flow-brief.mjs';
 import levels from './api/levels.mjs';
 import macro from './api/macro.mjs';
 import news from './api/news.mjs';
@@ -10,7 +12,7 @@ import pricesTd from './api/prices-td.mjs';
 import pricesYf from './api/prices-yf.mjs';
 
 const ROUTES = {
-  '/api/calendar': calendar, '/api/fx': fx, '/api/levels': levels, '/api/macro': macro,
+  '/api/calendar': calendar, '/api/chart': chart, '/api/fx': fx, '/api/flow-brief': flowBrief, '/api/levels': levels, '/api/macro': macro,
   '/api/news': news, '/api/prices-td': pricesTd, '/api/prices-yf': pricesYf,
 };
 
@@ -30,10 +32,10 @@ export default {
     const handler = path === '/api/cot' ? () => cot(env) : ROUTES[path];
     if (!handler) return env.ASSETS.fetch(request);
     if (request.method !== 'GET') return fail('GET only', 405);
-    const cache = caches.default, key = new Request(url.origin + path, { method: 'GET' });
+    const cache = caches.default, key = new Request(url.origin + path + (path === '/api/chart' ? url.search : ''), { method: 'GET' });
     const hit = await cache.match(key);
     if (hit) return hit;
-    const res = await handler(env);
+    const res = await handler(env, url);
     if (res.status === 200) ctx.waitUntil(cache.put(key, res.clone()));
     return res;
   },
